@@ -10,15 +10,18 @@ public class Escala {
 
     private LocalDate data;
     private LocalTime horario;
-    private List<Repertorio> seleçao = new ArrayList<>();
+    private List<Repertorio> selecao = new ArrayList<>();
     private List<Voluntario> banda = new ArrayList<>();
 
-    public Escala(LocalDate data, LocalTime horario, List<Repertorio> seleçao, List<Voluntario> banda) {
+    public Escala() {
+    }
 
-        this.data = data;
-        this.horario = horario;
-        this.seleçao = seleçao;
-        this.banda = banda;
+    public Escala(LocalDate data, LocalTime horario, List<Repertorio> selecao, List<Voluntario> banda) {
+
+        setData(data);
+        setHorario(horario);
+        setSelecao(selecao);
+        setBanda(banda);
     }
 
     public LocalDate getData() {
@@ -27,6 +30,21 @@ public class Escala {
     }
 
     public void setData(LocalDate data) {
+
+        setData(data, false);
+    }
+
+    public void setData(LocalDate data, boolean bloqueiaPassado) {
+
+        if (data == null) {
+
+            throw new IllegalArgumentException("Digite algo no campo da Data.");
+        }
+
+        if (bloqueiaPassado && data.isBefore(LocalDate.now())) {
+
+            throw new IllegalArgumentException("A data não pode ser no passado.");
+        }
 
         this.data = data;
     }
@@ -41,14 +59,14 @@ public class Escala {
         this.horario = horario;
     }
 
-    public List<Repertorio> getSeleçao() {
+    public List<Repertorio> getSelecao() {
 
-        return seleçao;
+        return selecao;
     }
 
-    public void setSeleçao(List<Repertorio> seleçao) {
+    public void setSelecao(List<Repertorio> selecao) {
 
-        this.seleçao = seleçao;
+        this.selecao = selecao;
     }
 
     public List<Voluntario> getBanda() {

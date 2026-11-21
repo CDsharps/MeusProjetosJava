@@ -10,17 +10,32 @@ public enum CargoLouvor {
     BAIXISTA("Baixista"),
     MULTIMIDIA("Projeção e Multimídia");
 
-    private String descriçao;
+    private String descricao;
 
-    private static final CargoLouvor[] OPÇOES = values();
+    private static final CargoLouvor[] OPCOES = values();
 
-    CargoLouvor(String descriçao) {
+    CargoLouvor(String descricao) {
 
-        this.descriçao = descriçao;
+        this.descricao = descricao;
     }
 
-    public String getDescriçao() {
+    public String getDescricao() {
 
-        return descriçao;
+        return descricao;
+    }
+
+    public static CargoLouvor[] getOpcoes() {
+
+        return OPCOES.clone();
+    }
+
+    public static CargoLouvor porNumero(int numero) {
+
+        if (numero < 1 && numero > OPCOES.length) {
+
+            throw new IllegalArgumentException("Função inexistente.");
+        }
+
+        return OPCOES[numero - 1];
     }
 }

@@ -15,6 +15,9 @@ public class Musica {
             "Db", "Eb", "Gb", "Ab", "Bb", "Cm", "Dm", "Em", "Fm", "Gm", "Am", "Bm", "C#m", "D#m", "F#m", "G#m", "A#m",
             "Dbm", "Ebm", "Gbm", "Abm", "Bbm" };
 
+    public Musica() {
+    }
+
     public Musica(String nome, String artista, String tom, int bpm, String urlCifra)
             throws TomInvalidoException, BpmInvalidoException {
 

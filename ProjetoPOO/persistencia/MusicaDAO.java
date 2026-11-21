@@ -2,14 +2,13 @@ package persistencia;
 
 import modelo.Musica;
 
-import java.util.List;
-
 import excessoes.BpmInvalidoException;
 import excessoes.TomInvalidoException;
 
 import java.util.ArrayList;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.util.List;
 import java.io.PrintWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -108,7 +107,7 @@ public class MusicaDAO {
 
             Musica musica = musicas.get(IdAlvo - 1);
 
-            if (novoNome != null & !novoNome.isBlank())
+            if (novoNome != null && !novoNome.isBlank())
                 musica.setNome(novoNome);
             if (novoArtista != null && !novoArtista.isBlank())
                 musica.setArtista(novoArtista);

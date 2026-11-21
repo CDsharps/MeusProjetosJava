@@ -11,6 +11,8 @@ public enum TipoCulto {
     CULTO_DE_SABADO("Culto de adolescentes");
     
     private String descriçao;
+
+    private static final TipoCulto[] OPCOES = values();
     
     TipoCulto(String descriçao) {
 
@@ -20,5 +22,20 @@ public enum TipoCulto {
     public String getDescriçao() {
 
         return descriçao;
+    }
+
+    public static TipoCulto[] getOpcoes() {
+
+        return OPCOES.clone();
+    }
+
+    public static TipoCulto porNumero(int numero) {
+
+        if(numero < 1 || numero > OPCOES.length) {
+
+            throw new IllegalArgumentException("Tipo de Culto inexistente.");
+        }
+
+        return OPCOES[numero - 1];
     }
 }

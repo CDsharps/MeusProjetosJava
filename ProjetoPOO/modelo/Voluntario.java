@@ -3,13 +3,16 @@ package modelo;
 public class Voluntario {
 
     private String nome;
-    private CargoLouvor funçao;
+    private CargoLouvor funcao;
     private String telefone;
 
-    public Voluntario(String nome, CargoLouvor funçao, String telefone) {
+    public Voluntario() {
+    }
+
+    public Voluntario(String nome, CargoLouvor funcao, String telefone) {
 
         setNome(nome);
-        setFunçao(funçao);
+        setFuncao(funcao);
         setTelefone(telefone);
     }
 
@@ -28,19 +31,19 @@ public class Voluntario {
         this.nome = nome;
     }
 
-    public CargoLouvor getFunçao() {
+    public CargoLouvor getFuncao() {
 
-        return funçao;
+        return funcao;
     }
 
-    public void setFunçao(CargoLouvor funçao) {
+    public void setFuncao(CargoLouvor funcao) {
 
-        if (funçao == null) {
+        if (funcao == null) {
 
-            throw new IllegalArgumentException("Digite algo no campo do nome!");
+            throw new IllegalArgumentException("Digite algo no campo da função!");
         }
 
-        this.funçao = funçao;
+        this.funcao = funcao;
     }
 
     public String getTelefone() {
@@ -57,7 +60,7 @@ public class Voluntario {
 
         String numero = telefone.replaceAll("\\D", "");
 
-        if(numero.length() != 11) {
+        if (numero.length() != 11) {
 
             throw new IllegalArgumentException("Telefone Inválido! Deve conter exatamente 11 dígitos!");
         }
