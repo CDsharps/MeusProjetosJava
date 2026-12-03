@@ -28,6 +28,11 @@ public class Voluntario {
             throw new IllegalArgumentException("Digite algo no campo do nome!");
         }
 
+        if (nome.contains(";")) {
+
+            throw new IllegalArgumentException("O nome não pode conter \";\".");
+        }
+
         this.nome = nome;
     }
 
@@ -56,6 +61,11 @@ public class Voluntario {
         if (telefone == null || telefone.isBlank()) {
 
             throw new IllegalArgumentException("Digite algo no campo do telefone!");
+        }
+
+        if (telefone.contains(";")) {
+
+            throw new IllegalArgumentException("O telefone não pode conter \";\".");
         }
 
         String numero = telefone.replaceAll("\\D", "");

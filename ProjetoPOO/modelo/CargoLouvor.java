@@ -14,6 +14,7 @@ public enum CargoLouvor {
 
     private static final CargoLouvor[] OPCOES = values();
 
+
     CargoLouvor(String descricao) {
 
         this.descricao = descricao;
@@ -31,7 +32,7 @@ public enum CargoLouvor {
 
     public static CargoLouvor porNumero(int numero) {
 
-        if (numero < 1 && numero > OPCOES.length) {
+        if (numero < 1 || numero > OPCOES.length) {
 
             throw new IllegalArgumentException("Função inexistente.");
         }

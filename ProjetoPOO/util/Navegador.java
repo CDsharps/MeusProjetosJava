@@ -9,17 +9,17 @@ public class Navegador {
 
         try {
 
-            if(Desktop.isDesktopSupported()) {
+            if (Desktop.isDesktopSupported()) {
 
                 Desktop desktop = Desktop.getDesktop();
                 desktop.browse(new URI(url));
             } else {
-                 
+
                 System.out.println("O sistema não suporta a abertura automática de links.");
             }
         } catch (Exception e) {
 
-        System.out.println("Erro ao abrir o navegador: " + e.getMessage());
+            System.out.println("Erro ao abrir o navegador: " + e.getMessage());
         }
     }
 }

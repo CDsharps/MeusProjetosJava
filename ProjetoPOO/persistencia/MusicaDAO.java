@@ -25,19 +25,10 @@ public class MusicaDAO {
         try (FileWriter fw = new FileWriter(arquivo, true);
                 PrintWriter pw = new PrintWriter(fw)) {
 
-            String delimitada = proximoId + ";" +
-                    musica.getNome() + ";" +
-                    musica.getArtista() + ";" +
-                    musica.getTom() + ";" +
-                    musica.getBpm() + ";" +
-                    musica.getUrlCifra();
+            String delimitada = formatarLinha(proximoId, musica);
 
             pw.println(delimitada);
             System.out.println("Música salva com sucesso!");
-
-        } catch (IOException e) {
-
-            System.out.println("[ERRO] Não foi possível salvar a música: " + e.getMessage());
         }
     }
 
@@ -49,14 +40,10 @@ public class MusicaDAO {
 
             musicas.remove(ID - 1);
             reescreverArquivo(musicas);
-            System.out.println("Música excluída com sucesso!");
-        } else {
-
-            System.out.println("[ERRO] ID inválido ou não encontrado!");
         }
     }
 
-    private List<Musica> listarMusicas() throws TomInvalidoException, BpmInvalidoException, IOException {
+    public List<Musica> listarMusicas() throws TomInvalidoException, BpmInvalidoException, IOException {
 
         List<Musica> musicas = new ArrayList<>();
         File arquivo = Arquivo.getArquivoRepertorio();
@@ -77,18 +64,26 @@ public class MusicaDAO {
                     continue;
                 }
 
-                String[] partes = linha.split(";");
+                String[] partes = linha.split(";", -1);
 
                 if (partes.length >= 6) {
 
-                    String nome = partes[1];
-                    String artista = partes[2];
-                    String tom = partes[3];
-                    int bpm = Integer.parseInt(partes[4]);
-                    String url = partes[5];
+                    String nome = partes[1].trim();
+                    String artista = partes[2].trim();
+                    String tom = partes[3].trim();
+                    int bpm;
+
+                    try {
+
+                        bpm = Integer.parseInt(partes[4].trim());
+                    } catch (NumberFormatException e) {
+                        
+                        throw new BpmInvalidoException("BPM corrompido na linha: " + linha);
+                    }
+
+                    String url = partes[5].trim();
 
                     Musica musica = new Musica(nome, artista, tom, bpm, url);
-
                     musicas.add(musica);
                 }
             }
@@ -97,9 +92,13 @@ public class MusicaDAO {
         return musicas;
     }
 
-    public void atualizarMusicaParcial(int IdAlvo, String novoNome, String novoArtista, String novoTom, int novoBpm,
-            String novoURL)
+    public void atualizarMusicaParcial(int IdAlvo, Musica musicaAtualizada)
             throws TomInvalidoException, BpmInvalidoException, IOException {
+
+        if (musicaAtualizada == null) {
+
+            throw new IllegalArgumentException("Digite algo para modificar.");
+        }
 
         List<Musica> musicas = listarMusicas();
 
@@ -107,17 +106,22 @@ public class MusicaDAO {
 
             Musica musica = musicas.get(IdAlvo - 1);
 
-            if (novoNome != null && !novoNome.isBlank())
-                musica.setNome(novoNome);
-            if (novoArtista != null && !novoArtista.isBlank())
-                musica.setArtista(novoArtista);
-            if (novoTom != null && !novoTom.isBlank())
-                musica.setTom(novoTom);
-            if (novoBpm > 0)
-                musica.setBpm(novoBpm);
-            if (novoURL != null && !novoURL.isBlank())
-                musica.setUrlCifra(novoURL);
+            if (musicaAtualizada.getNome() != null && !musicaAtualizada.getNome().isBlank())
+                musica.setNome(musicaAtualizada.getNome());
+            if (musicaAtualizada.getArtista() != null && !musicaAtualizada.getArtista().isBlank())
+                musica.setArtista(musicaAtualizada.getArtista());
+            if (musicaAtualizada.getTom() != null && !musicaAtualizada.getTom().isBlank())
+                musica.setTom(musicaAtualizada.getTom());
+            if (musicaAtualizada.getBpm() > 0)
+                musica.setBpm(musicaAtualizada.getBpm());
+            if (musicaAtualizada.getUrlCifra() != null && !musicaAtualizada.getUrlCifra().isBlank())
+                musica.setUrlCifra(musicaAtualizada.getUrlCifra());
+        } else {
+
+            throw new IllegalArgumentException("Música não existente!!");
         }
+
+        reescreverArquivo(musicas);
     }
 
     private void reescreverArquivo(List<Musica> musicas) throws IOException {
@@ -131,17 +135,22 @@ public class MusicaDAO {
 
             for (Musica nova : musicas) {
 
-                String delimitada = novoID + ";" +
-                        nova.getNome() + ";" +
-                        nova.getArtista() + ";" +
-                        nova.getTom() + ";" +
-                        nova.getBpm() + ";" +
-                        nova.getUrlCifra();
+                String delimitada = formatarLinha(novoID, nova);
 
                 pw.println(delimitada);
                 novoID++;
             }
         }
+    }
+
+    private String formatarLinha(int novoID, Musica nova) {
+
+        return novoID + ";" +
+                nova.getNome() + ";" +
+                nova.getArtista() + ";" +
+                nova.getTom() + ";" +
+                nova.getBpm() + ";" +
+                nova.getUrlCifra();
     }
 
     private int gerarProximoId(File arquivo) throws IOException {
