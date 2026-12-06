@@ -1,12 +1,10 @@
-package util;
-
+import java.io.IOException;
 import java.util.Scanner;
 
 import excessoes.BpmInvalidoException;
 import excessoes.TomInvalidoException;
 import servico.GerenciadorVoluntarios;
 import servico.Repertorio;
-import java.io.IOException;
 
 public class Main {
 
@@ -25,23 +23,23 @@ public class Main {
             return;
         }
 
-        int opcao;
-
-        GerenciadorVoluntarios gerenciador;
+        GerenciadorVoluntarios gerenciadorVoluntarios;
 
         try {
 
-            gerenciador = new GerenciadorVoluntarios();
+            gerenciadorVoluntarios = new GerenciadorVoluntarios();
         } catch (IOException e) {
 
             System.out.println("Erro ao inicializar o gerenciador de voluntários: " + e.getMessage());
             return;
         }
 
+        int opcao;
+
         do {
 
-            System.out.println("===== MENU PRINCIPAL =====\n");
-            System.out.println("1. Músicas");
+            System.out.println("\n===== MENU PRINCIPAL =====\n");
+            System.out.println("1. Repertório");
             System.out.println("2. Voluntários");
             System.out.println("3. Escalas");
             System.out.println("0. Sair");
@@ -56,11 +54,11 @@ public class Main {
                     break;
 
                 case 2:
-                    MenuVoluntarios.menu(gerenciador);
+                    MenuVoluntarios.menu(gerenciadorVoluntarios);
                     break;
 
                 case 3:
-                    MenuEscalas.menu(repertorio);
+                    MenuEscalas.menu();
                     break;
 
                 case 0:

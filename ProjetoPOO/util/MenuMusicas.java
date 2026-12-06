@@ -1,5 +1,3 @@
-package util;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
@@ -28,7 +26,7 @@ public class MenuMusicas {
             System.out.println("5 - Buscar músicas");
             System.out.println("6 - Abrir cifra");
             System.out.println("0 - Voltar");
-            System.out.print("Escolha: ");
+            System.out.print("\nEscolha: ");
 
             opcao = lerOpcao();
 
@@ -72,22 +70,23 @@ public class MenuMusicas {
 
         try {
 
+            Musica nova = new Musica();
+
             System.out.print("Nome: ");
-            String nome = sc.nextLine();
+            nova.setNome(sc.nextLine());
 
             System.out.print("Artista: ");
-            String artista = sc.nextLine();
+            nova.setArtista(sc.nextLine());
 
             System.out.print("Tom (ex: C, D#, Em...): ");
-            String tom = sc.nextLine();
+            nova.setTom(sc.nextLine());
 
             System.out.print("BPM: ");
-            int bpm = Integer.parseInt(sc.nextLine());
+            nova.setBpm(Integer.parseInt(sc.nextLine()));
 
             System.out.print("Link da Cifra: ");
-            String url = sc.nextLine();
+            nova.setUrlCifra(sc.nextLine());
 
-            Musica nova = new Musica(nome, artista, tom, bpm, url);
             repertorio.adicionarMusica(nova);
 
         } catch (NumberFormatException e) {
@@ -116,7 +115,7 @@ public class MenuMusicas {
             return;
         }
 
-        System.out.println("\nDigite o índice da música que deseja excluir: ");
+        System.out.print("\nDigite o índice da música que deseja excluir: ");
         int opcao = lerOpcao();
 
         if (opcao < 1 || opcao > musicas.size()) {
@@ -155,7 +154,7 @@ public class MenuMusicas {
             return;
         }
 
-        System.out.println("\nDigite o índice da música que deseja atualizar: ");
+        System.out.print("\nDigite o índice da música que deseja atualizar: ");
         int opcao = lerOpcao();
 
         if (opcao < 1 || opcao > musicas.size()) {
@@ -181,6 +180,8 @@ public class MenuMusicas {
     }
 
     private static void listarMusicas(List<Musica> musicas) {
+
+        System.out.println();
 
         for (int i = 0; i < musicas.size(); i++) {
 
@@ -242,7 +243,7 @@ public class MenuMusicas {
                         copia.setNome(sc.nextLine());
 
                         repertorio.atualizarMusica(id, copia);
-                        System.out.println("Música atualizada com sucesso!");
+                        System.out.println("\nMúsica atualizada com sucesso!");
                         break;
 
                     case 2:
@@ -250,7 +251,7 @@ public class MenuMusicas {
                         copia.setArtista(sc.nextLine());
 
                         repertorio.atualizarMusica(id, copia);
-                        System.out.println("Música atualizada com sucesso!");
+                        System.out.println("\nMúsica atualizada com sucesso!");
                         break;
 
                     case 3:
@@ -258,7 +259,7 @@ public class MenuMusicas {
                         copia.setTom(sc.nextLine());
 
                         repertorio.atualizarMusica(id, copia);
-                        System.out.println("Música atualizada com sucesso!");
+                        System.out.println("\nMúsica atualizada com sucesso!");
                         break;
 
                     case 4:
@@ -266,7 +267,7 @@ public class MenuMusicas {
                         copia.setBpm(Integer.parseInt(sc.nextLine()));
 
                         repertorio.atualizarMusica(id, copia);
-                        System.out.println("Música atualizada com sucesso!");
+                        System.out.println("\nMúsica atualizada com sucesso!");
                         break;
 
                     case 5:
@@ -274,7 +275,7 @@ public class MenuMusicas {
                         copia.setUrlCifra(sc.nextLine());
 
                         repertorio.atualizarMusica(id, copia);
-                        System.out.println("Música atualizada com sucesso!");
+                        System.out.println("\nMúsica atualizada com sucesso!");
                         break;
 
                     case 0:
@@ -313,7 +314,7 @@ public class MenuMusicas {
         System.out.println("4 - BPM");
         System.out.println("0 - Voltar");
 
-        System.out.println("\nDigite uma opção: ");
+        System.out.print("\nDigite uma opção: ");
         int opcao = lerOpcao();
 
         if (opcao == 0) {
@@ -327,7 +328,7 @@ public class MenuMusicas {
             return;
         }
 
-        System.out.println("\nDigite o termo de busca: ");
+        System.out.print("\nDigite o termo de busca: ");
 
         try {
 

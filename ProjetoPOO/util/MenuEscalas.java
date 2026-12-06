@@ -1,10 +1,6 @@
-package util;
-
-import servico.Repertorio;
-
 public class MenuEscalas {
-    
-    public static void menu(Repertorio repertorio) {
+
+    public static void menu() {
 
         System.out.println("Matutando...");
     }

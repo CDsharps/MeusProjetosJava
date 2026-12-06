@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import modelo.CargoLouvor;
 import modelo.Voluntario;
 import persistencia.VoluntarioDAO;
 
@@ -59,11 +60,6 @@ public class GerenciadorVoluntarios {
 
     public List<Voluntario> buscar(int criterio, String valor) {
 
-        if (criterio < 1 || criterio > 3) {
-
-            throw new IllegalArgumentException("Critério de busca inexistente. Deve ser entre 1 e 3.");
-        }
-
         if (valor == null || valor.isBlank()) {
 
             throw new IllegalArgumentException("Digite algo para buscar!");
@@ -91,7 +87,8 @@ public class GerenciadorVoluntarios {
                 return v.getNome().toLowerCase().contains(busca.toLowerCase());
 
             case 2:
-                return v.getFuncao().getDescricao().toLowerCase().contains(busca.toLowerCase());
+                int numeroCargo = Integer.parseInt(busca);
+                return v.getFuncao() == CargoLouvor.porNumero(numeroCargo);
 
             case 3: {
 

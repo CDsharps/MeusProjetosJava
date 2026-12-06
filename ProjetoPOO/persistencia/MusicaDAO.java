@@ -28,7 +28,7 @@ public class MusicaDAO {
             String delimitada = formatarLinha(proximoId, musica);
 
             pw.println(delimitada);
-            System.out.println("Música salva com sucesso!");
+            System.out.println("\nMúsica salva com sucesso!");
         }
     }
 

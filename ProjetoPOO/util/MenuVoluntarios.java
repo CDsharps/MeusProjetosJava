@@ -1,5 +1,3 @@
-package util;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
@@ -18,14 +16,14 @@ public class MenuVoluntarios {
 
         do {
 
-            System.out.println("--- VOLUNTÁRIOS ---\n");
+            System.out.println("\n--- VOLUNTÁRIOS ---\n");
             System.out.println("1 - Cadastrar voluntário");
             System.out.println("2 - Excluir voluntário");
             System.out.println("3 - Atualizar voluntário");
             System.out.println("4 - Listar voluntários");
             System.out.println("5 - Buscar voluntários");
             System.out.println("0 - Voltar");
-            System.out.print("Escolha: ");
+            System.out.print("\nEscolha: ");
 
             opcao = lerOpcao();
 
@@ -209,7 +207,7 @@ public class MenuVoluntarios {
 
         if (voluntarios.isEmpty()) {
 
-            System.out.println("Nenhum voluntário cadastrado.");
+            System.out.println("\nNenhum voluntário cadastrado.");
             return;
         }
 
@@ -218,13 +216,35 @@ public class MenuVoluntarios {
 
     private static void listarVoluntarios(List<Voluntario> voluntarios) {
 
+        System.out.println();
+
         for (int i = 0; i < voluntarios.size(); i++) {
 
             Voluntario v = voluntarios.get(i);
 
             System.out.println((i + 1) + ". " + v.getNome() + " | " + v.getFuncao().getDescricao() + " | "
-                    + v.getTelefone());
+                    + formatarTelefone(v.getTelefone()));
         }
+    }
+
+    private static String formatarTelefone(String telefone) {
+
+        if (telefone == null) {
+
+            return "";
+        }
+
+        String numero = telefone.replaceAll("\\D", "");
+
+        if (numero.length() != 11) {
+
+            return telefone;
+        }
+
+        return "(" + numero.substring(0, 2) + ") "
+                + numero.substring(2, 3) + " "
+                + numero.substring(3, 7) + "-"
+                + numero.substring(7, 11);
     }
 
     private static void buscarVoluntarios(GerenciadorVoluntarios gerenciador) {
@@ -249,11 +269,21 @@ public class MenuVoluntarios {
             return;
         }
 
-        System.out.println("\nDigite o termo de busca: ");
+        String termo;
+
+        if (opcao == 2) {
+
+            mostrarCargos();
+            termo = sc.nextLine();
+        } else {
+
+            System.out.println("\nDigite o termo de busca: ");
+            termo = sc.nextLine();
+        }
 
         try {
 
-            List<Voluntario> encontrados = gerenciador.buscar(opcao, sc.nextLine());
+            List<Voluntario> encontrados = gerenciador.buscar(opcao, termo);
 
             if (encontrados.isEmpty()) {
 
@@ -273,14 +303,14 @@ public class MenuVoluntarios {
 
         CargoLouvor[] cargos = CargoLouvor.getOpcoes();
 
-        System.out.println("Função:");
+        System.out.println("\nFunção:\n");
 
         for (int i = 0; i < cargos.length; i++) {
 
             System.out.println((i + 1) + " - " + cargos[i].getDescricao());
         }
 
-        System.out.print("Escolha: ");
+        System.out.print("\nEscolha: ");
     }
 
     private static int lerOpcao() {

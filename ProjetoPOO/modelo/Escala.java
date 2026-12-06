@@ -2,23 +2,26 @@ package modelo;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Escala {
 
     private LocalDate data;
     private LocalTime horario;
+    private TipoCulto tipoCulto;
     private List<Musica> selecao = new ArrayList<>();
     private List<Voluntario> banda = new ArrayList<>();
 
     public Escala() {
     }
 
-    public Escala(LocalDate data, LocalTime horario, List<Musica> selecao, List<Voluntario> banda) {
+    public Escala(LocalDate data, LocalTime horario, TipoCulto tipoCulto,
+                  List<Musica> selecao, List<Voluntario> banda) {
 
         setData(data);
         setHorario(horario);
+        setTipoCulto(tipoCulto);
         setSelecao(selecao);
         setBanda(banda);
     }
@@ -76,6 +79,21 @@ public class Escala {
         }
 
         this.horario = horario;
+    }
+
+    public TipoCulto getTipoCulto() {
+
+        return tipoCulto;
+    }
+
+    public void setTipoCulto(TipoCulto tipoCulto) {
+
+        if (tipoCulto == null) {
+
+            throw new IllegalArgumentException("Selecione um tipo de culto.");
+        }
+
+        this.tipoCulto = tipoCulto;
     }
 
     public List<Musica> getSelecao() {
