@@ -11,6 +11,7 @@ import java.util.List;
 
 import modelo.CargoLouvor;
 import modelo.Voluntario;
+import utilidade.Metodos;
 
 public class VoluntarioDAO {
 
@@ -18,7 +19,7 @@ public class VoluntarioDAO {
 
         File arquivo = Arquivo.getArquivoVoluntarios();
 
-        int proximoId = gerarProximoId(arquivo);
+        int proximoId = Metodos.gerarProximoId(arquivo);
 
         try (FileWriter fw = new FileWriter(arquivo, true);
                 PrintWriter pw = new PrintWriter(fw)) {
@@ -107,32 +108,5 @@ public class VoluntarioDAO {
 
         return novoID + ";" + voluntario.getNome() + ";" + voluntario.getFuncao().name() + ";"
                 + voluntario.getTelefone();
-    }
-
-    private int gerarProximoId(File arquivo) throws IOException {
-
-        if (!arquivo.exists()) {
-
-            return 1;
-        }
-
-        int contador = 0;
-
-        try (BufferedReader leia = new BufferedReader(new FileReader(arquivo))) {
-
-            String linha;
-
-            while ((linha = leia.readLine()) != null) {
-
-                if (linha.isBlank()) {
-
-                    continue;
-                }
-
-                contador++;
-            }
-        }
-
-        return contador + 1;
     }
 }

@@ -4,26 +4,27 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import excessoes.VoluntarioJaCadastradoException;
 import modelo.CargoLouvor;
 import modelo.Voluntario;
 import persistencia.VoluntarioDAO;
 
-public class GerenciadorVoluntarios {
+public class Banda {
 
     private List<Voluntario> voluntarios = new ArrayList<>();
     private VoluntarioDAO dao = new VoluntarioDAO();
 
-    public GerenciadorVoluntarios() throws IOException {
+    public Banda() throws IOException {
 
         this.voluntarios = dao.listarVoluntarios();
     }
 
-    public void adicionarVoluntario(Voluntario novo) throws IOException {
+    public void adicionarVoluntario(Voluntario novo) throws IOException, VoluntarioJaCadastradoException {
 
-        if (voluntarioJaExiste(novo.getNome(), novo.getTelefone())) {
+        if (voluntarioJaExiste(novo.getTelefone())) {
 
-            throw new IllegalArgumentException(
-                    "\"" + novo.getNome() + "\" já está cadastrado(a) com esse telefone!");
+            throw new VoluntarioJaCadastradoException(
+                    "Já existe um voluntário(a) cadastrado(a) com esse telefone!");
         }
 
         dao.salvarVoluntario(novo);
@@ -41,17 +42,17 @@ public class GerenciadorVoluntarios {
         voluntarios.remove(id - 1);
     }
 
-    public void atualizarVoluntario(int id, Voluntario novo) throws IOException {
+    public void atualizarVoluntario(int id, Voluntario novo) throws IOException, VoluntarioJaCadastradoException {
 
         if (id < 1 || id > voluntarios.size()) {
 
             throw new IllegalArgumentException("Voluntário inexistente!");
         }
 
-        if (existeOutro(novo.getNome(), novo.getTelefone(), id - 1)) {
+        if (existeOutro(novo.getTelefone(), id - 1)) {
 
-            throw new IllegalArgumentException(
-                    "\"" + novo.getNome() + "\" já está cadastrado(a) com esse telefone!");
+            throw new VoluntarioJaCadastradoException(
+                    "Já existe um voluntário(a) cadastrado(a) com esse telefone!");
         }
 
         dao.atualizarVoluntario(id, novo);
@@ -103,25 +104,30 @@ public class GerenciadorVoluntarios {
         }
     }
 
-    public boolean voluntarioJaExiste(String nomeBuscado, String telefoneBuscado) {
+    private boolean voluntarioJaExiste(String telefoneBuscado) {
 
-        return existeOutro(nomeBuscado, telefoneBuscado, -1);
+        return existeOutro(telefoneBuscado, -1);
     }
 
-    private boolean existeOutro(String nomeBuscado, String telefoneBuscado, int posicaoIgnorada) {
+    private boolean existeOutro(String telefoneBuscado, int posicaoIgnorada) {
 
         String digitosBuscados = telefoneBuscado.replaceAll("\\D", "");
 
         for (int i = 0; i < voluntarios.size(); i++) {
 
+            if(i == posicaoIgnorada) {
+
+                continue;
+            }
+
             Voluntario v = voluntarios.get(i);
             String digitos = v.getTelefone().replaceAll("\\D", "");
 
-            if (i != posicaoIgnorada && v.getNome().equalsIgnoreCase(nomeBuscado)
-                    && digitos.equals(digitosBuscados)) {
+            if (!digitosBuscados.isEmpty() && digitos.equals(digitosBuscados)) {
 
                 return true;
             }
+
         }
 
         return false;

@@ -1,14 +1,15 @@
+package terminal;
 import java.io.IOException;
 import java.util.Scanner;
 
 import excessoes.BpmInvalidoException;
 import excessoes.TomInvalidoException;
-import servico.GerenciadorVoluntarios;
-import servico.Repertorio;
+import servico.*;
+import utilidade.Metodos;
 
 public class Main {
 
-    static Scanner sc = new Scanner(System.in);
+    static Scanner sc = Metodos.sc;
 
     public static void main(String[] args) {
 
@@ -23,14 +24,25 @@ public class Main {
             return;
         }
 
-        GerenciadorVoluntarios gerenciadorVoluntarios;
+        Banda banda;
 
         try {
 
-            gerenciadorVoluntarios = new GerenciadorVoluntarios();
+            banda = new Banda();
         } catch (IOException e) {
 
-            System.out.println("Erro ao inicializar o gerenciador de voluntários: " + e.getMessage());
+            System.out.println("Erro ao inicializar a banda: " + e.getMessage());
+            return;
+        }
+
+        Agenda agenda;
+
+        try {
+
+            agenda = new Agenda();
+        } catch (IOException | BpmInvalidoException | TomInvalidoException e) {
+
+            System.out.println("Erro ao inicializar a agenda: " + e.getMessage());
             return;
         }
 
@@ -40,25 +52,25 @@ public class Main {
 
             System.out.println("\n===== MENU PRINCIPAL =====\n");
             System.out.println("1. Repertório");
-            System.out.println("2. Voluntários");
-            System.out.println("3. Escalas");
+            System.out.println("2. Banda");
+            System.out.println("3. Agenda");
             System.out.println("0. Sair");
             System.out.print("\nEscolha uma opção: ");
 
-            opcao = lerOpcao();
+            opcao = Metodos.lerOpcao();
 
             switch (opcao) {
 
                 case 1:
-                    MenuMusicas.menu(repertorio);
+                    MenuRepertorio.menu(repertorio);
                     break;
 
                 case 2:
-                    MenuVoluntarios.menu(gerenciadorVoluntarios);
+                    MenuBanda.menu(banda);
                     break;
 
                 case 3:
-                    MenuEscalas.menu();
+                    MenuAgenda.menu(agenda, banda, repertorio);
                     break;
 
                 case 0:
@@ -70,17 +82,5 @@ public class Main {
             }
 
         } while (opcao != 0);
-    }
-
-    private static int lerOpcao() {
-
-        try {
-
-            return Integer.parseInt(sc.nextLine());
-        } catch (NumberFormatException e) {
-
-            System.out.println("Opção inválida. Digite um número inteiro.");
-            return -1;
-        }
     }
 }

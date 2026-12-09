@@ -75,6 +75,6 @@ public class Voluntario {
             throw new IllegalArgumentException("Telefone Inválido! Deve conter exatamente 11 dígitos!");
         }
 
-        this.telefone = telefone;
+        this.telefone = numero;
     }
 }

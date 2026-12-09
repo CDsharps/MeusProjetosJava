@@ -1,16 +1,20 @@
+package terminal;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
+import excessoes.VoluntarioJaCadastradoException;
 import modelo.CargoLouvor;
 import modelo.Voluntario;
-import servico.GerenciadorVoluntarios;
+import servico.Banda;
+import utilidade.Metodos;
 
-public class MenuVoluntarios {
+public class MenuBanda {
 
     static Scanner sc = Main.sc;
 
-    public static void menu(GerenciadorVoluntarios gerenciador) {
+    public static void menu(Banda gerenciador) {
 
         int opcao;
 
@@ -25,7 +29,7 @@ public class MenuVoluntarios {
             System.out.println("0 - Voltar");
             System.out.print("\nEscolha: ");
 
-            opcao = lerOpcao();
+            opcao = Metodos.lerOpcao();
 
             switch (opcao) {
 
@@ -59,7 +63,7 @@ public class MenuVoluntarios {
         } while (opcao != 0);
     }
 
-    private static void cadastrarVoluntario(GerenciadorVoluntarios gerenciador) {
+    private static void cadastrarVoluntario(Banda gerenciador) {
 
         try {
 
@@ -67,7 +71,7 @@ public class MenuVoluntarios {
             String nome = sc.nextLine();
 
             mostrarCargos();
-            CargoLouvor funcao = CargoLouvor.porNumero(lerOpcao());
+            CargoLouvor funcao = CargoLouvor.porNumero(Metodos.lerOpcao());
 
             System.out.print("Telefone (11 dígitos, com DDD): ");
             String telefone = sc.nextLine();
@@ -80,13 +84,13 @@ public class MenuVoluntarios {
         } catch (IOException e) {
 
             System.out.println("Erro ao salvar no arquivo: " + e.getMessage());
-        } catch (IllegalArgumentException e) {
+        } catch (VoluntarioJaCadastradoException e) {
 
             System.out.println("Dado inválido: " + e.getMessage());
         }
     }
 
-    private static void excluirVoluntario(GerenciadorVoluntarios gerenciador) {
+    private static void excluirVoluntario(Banda gerenciador) {
 
         listarVoluntarios(gerenciador);
 
@@ -98,7 +102,7 @@ public class MenuVoluntarios {
         }
 
         System.out.println("\nDigite o índice do voluntário que deseja excluir: ");
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         try {
 
@@ -114,7 +118,7 @@ public class MenuVoluntarios {
         }
     }
 
-    private static void atualizarVoluntario(GerenciadorVoluntarios gerenciador) {
+    private static void atualizarVoluntario(Banda gerenciador) {
 
         listarVoluntarios(gerenciador);
 
@@ -126,7 +130,7 @@ public class MenuVoluntarios {
         }
 
         System.out.println("\nDigite o índice do voluntário que deseja atualizar: ");
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         if (opcao < 1 || opcao > voluntarios.size()) {
 
@@ -137,7 +141,7 @@ public class MenuVoluntarios {
         menuAtualizar(gerenciador, opcao);
     }
 
-    private static void menuAtualizar(GerenciadorVoluntarios gerenciador, int id) {
+    private static void menuAtualizar(Banda gerenciador, int id) {
 
         int opcao;
 
@@ -153,7 +157,7 @@ public class MenuVoluntarios {
             System.out.println("0 - Voltar");
             System.out.print("\nDigite uma opção: ");
 
-            opcao = lerOpcao();
+            opcao = Metodos.lerOpcao();
 
             try {
 
@@ -169,7 +173,7 @@ public class MenuVoluntarios {
 
                     case 2:
                         mostrarCargos();
-                        copia.setFuncao(CargoLouvor.porNumero(lerOpcao()));
+                        copia.setFuncao(CargoLouvor.porNumero(Metodos.lerOpcao()));
 
                         gerenciador.atualizarVoluntario(id, copia);
                         System.out.println("Voluntário atualizado com sucesso!");
@@ -193,7 +197,7 @@ public class MenuVoluntarios {
             } catch (IOException e) {
 
                 System.out.println("Erro ao atualizar no arquivo: " + e.getMessage());
-            } catch (IllegalArgumentException e) {
+            } catch (VoluntarioJaCadastradoException e) {
 
                 System.out.println("Dado inválido: " + e.getMessage());
             }
@@ -201,7 +205,7 @@ public class MenuVoluntarios {
         } while (opcao != 0);
     }
 
-    private static void listarVoluntarios(GerenciadorVoluntarios gerenciador) {
+    private static void listarVoluntarios(Banda gerenciador) {
 
         List<Voluntario> voluntarios = gerenciador.getVoluntarios();
 
@@ -247,7 +251,7 @@ public class MenuVoluntarios {
                 + numero.substring(7, 11);
     }
 
-    private static void buscarVoluntarios(GerenciadorVoluntarios gerenciador) {
+    private static void buscarVoluntarios(Banda gerenciador) {
 
         System.out.println("Qual critério de busca deseja utilizar?\n");
         System.out.println("1 - Nome");
@@ -256,7 +260,7 @@ public class MenuVoluntarios {
         System.out.println("0 - Voltar");
         System.out.print("\nDigite uma opção: ");
 
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         if (opcao == 0) {
 
@@ -311,16 +315,5 @@ public class MenuVoluntarios {
         }
 
         System.out.print("\nEscolha: ");
-    }
-
-    private static int lerOpcao() {
-
-        try {
-
-            return Integer.parseInt(sc.nextLine());
-        } catch (NumberFormatException e) {
-
-            return -1;
-        }
     }
 }

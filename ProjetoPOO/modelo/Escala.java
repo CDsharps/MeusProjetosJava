@@ -17,7 +17,7 @@ public class Escala {
     }
 
     public Escala(LocalDate data, LocalTime horario, TipoCulto tipoCulto,
-                  List<Musica> selecao, List<Voluntario> banda) {
+            List<Musica> selecao, List<Voluntario> banda) {
 
         setData(data);
         setHorario(horario);
@@ -70,7 +70,7 @@ public class Escala {
 
         if (data == null) {
 
-            throw new IllegalArgumentException("Digite algo no campo da Data.");
+            throw new IllegalArgumentException("Digite a data antes do Horário.");
         }
 
         if (data.isEqual(LocalDate.now()) && horario.isBefore(LocalTime.now())) {
@@ -103,7 +103,7 @@ public class Escala {
 
     public void setSelecao(List<Musica> selecao) {
 
-        if (selecao == null) {
+        if (selecao == null || selecao.isEmpty()) {
 
             throw new IllegalArgumentException("Seleção de músicas não pode estar vazia.");
         }
@@ -118,9 +118,29 @@ public class Escala {
 
     public void setBanda(List<Voluntario> banda) {
 
-        if (banda == null) {
+        if (banda == null || banda.isEmpty()) {
 
             throw new IllegalArgumentException("Banda não pode estar vazia.");
+        }
+
+        for (int i = 0; i < banda.size(); i++) {
+
+            for (int j = i + 1; j < banda.size(); j++) {
+
+                Voluntario a = banda.get(i);
+                Voluntario b = banda.get(j);
+
+                boolean mesmoNome = a.getNome() != null && b.getNome() != null
+                        && a.getNome().equalsIgnoreCase(b.getNome());
+                String telA = a.getTelefone() != null ? a.getTelefone().replaceAll("\\D", "") : "";
+                String telB = b.getTelefone() != null ? b.getTelefone().replaceAll("\\D", "") : "";
+                boolean mesmoTel = !telA.isEmpty() && telA.equals(telB);
+
+                if (mesmoTel || (telA.isEmpty() && telB.isEmpty() && mesmoNome)) {
+
+                    throw new IllegalArgumentException("Não é permitido repetir o mesmo voluntário na banda.");
+                }
+            }
         }
 
         this.banda = new ArrayList<>(banda);

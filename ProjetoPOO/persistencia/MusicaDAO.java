@@ -4,6 +4,7 @@ import modelo.Musica;
 
 import excessoes.BpmInvalidoException;
 import excessoes.TomInvalidoException;
+import utilidade.Metodos;
 
 import java.util.ArrayList;
 import java.io.BufferedReader;
@@ -20,7 +21,7 @@ public class MusicaDAO {
 
         File arquivo = Arquivo.getArquivoRepertorio();
 
-        int proximoId = gerarProximoId(arquivo);
+        int proximoId = Metodos.gerarProximoId(arquivo);
 
         try (FileWriter fw = new FileWriter(arquivo, true);
                 PrintWriter pw = new PrintWriter(fw)) {
@@ -151,32 +152,5 @@ public class MusicaDAO {
                 nova.getTom() + ";" +
                 nova.getBpm() + ";" +
                 nova.getUrlCifra();
-    }
-
-    private int gerarProximoId(File arquivo) throws IOException {
-
-        if (!arquivo.exists()) {
-
-            return 1;
-        }
-
-        int contador = 0;
-
-        try (BufferedReader leia = new BufferedReader(new FileReader(arquivo))) {
-
-            String linha;
-
-            while ((linha = leia.readLine()) != null) {
-
-                if (linha.isBlank()) {
-
-                    continue;
-                }
-
-                contador++;
-            }
-        }
-
-        return contador + 1;
     }
 }

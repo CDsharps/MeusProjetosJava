@@ -1,3 +1,5 @@
+package terminal;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
@@ -7,10 +9,11 @@ import excessoes.MusicaJaCadastradaException;
 import excessoes.TomInvalidoException;
 import modelo.Musica;
 import servico.Repertorio;
+import utilidade.*;
 
-public class MenuMusicas {
+public class MenuRepertorio {
 
-    static Scanner sc = Main.sc;
+    static Scanner sc = Metodos.sc;
 
     public static void menu(Repertorio repertorio) {
 
@@ -28,7 +31,7 @@ public class MenuMusicas {
             System.out.println("0 - Voltar");
             System.out.print("\nEscolha: ");
 
-            opcao = lerOpcao();
+            opcao = Metodos.lerOpcao();
 
             switch (opcao) {
 
@@ -116,7 +119,7 @@ public class MenuMusicas {
         }
 
         System.out.print("\nDigite o índice da música que deseja excluir: ");
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         if (opcao < 1 || opcao > musicas.size()) {
 
@@ -155,7 +158,7 @@ public class MenuMusicas {
         }
 
         System.out.print("\nDigite o índice da música que deseja atualizar: ");
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         if (opcao < 1 || opcao > musicas.size()) {
 
@@ -187,8 +190,9 @@ public class MenuMusicas {
 
             Musica m = musicas.get(i);
 
-            System.out.println((i + 1) + ". " + m.getNome() + ", " + m.getArtista() + " | Tom: " + capitalizarPrimeira(m.getTom())
-                    + " | BPM: " + m.getBpm());
+            System.out.println(
+                    (i + 1) + ". " + m.getNome() + ", " + m.getArtista() + " | Tom: " + capitalizarPrimeira(m.getTom())
+                            + " | BPM: " + m.getBpm());
         }
     }
 
@@ -200,17 +204,6 @@ public class MenuMusicas {
         }
 
         return texto.substring(0, 1).toUpperCase() + texto.substring(1);
-    }
-
-    private static int lerOpcao() {
-
-        try {
-
-            return Integer.parseInt(sc.nextLine());
-        } catch (NumberFormatException e) {
-
-            return -1;
-        }
     }
 
     private static void menuAtualizar(Repertorio repertorio, int id) {
@@ -228,7 +221,7 @@ public class MenuMusicas {
             System.out.println("0 - Voltar");
 
             System.out.print("\nDigite uma opção: ");
-            opcao = lerOpcao();
+            opcao = Metodos.lerOpcao();
 
             try {
 
@@ -315,7 +308,7 @@ public class MenuMusicas {
         System.out.println("0 - Voltar");
 
         System.out.print("\nDigite uma opção: ");
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         if (opcao == 0) {
 
@@ -360,7 +353,7 @@ public class MenuMusicas {
         }
 
         System.out.print("\nDigite o índice da música que deseja abrir a cifra: ");
-        int opcao = lerOpcao();
+        int opcao = Metodos.lerOpcao();
 
         if (opcao < 1 || opcao > musicas.size()) {
 
