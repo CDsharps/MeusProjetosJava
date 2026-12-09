@@ -40,7 +40,7 @@ public class Main {
         try {
 
             agenda = new Agenda();
-        } catch (IOException | BpmInvalidoException | TomInvalidoException e) {
+        } catch (IOException | BpmInvalidoException | TomInvalidoException | IllegalArgumentException e) {
 
             System.out.println("Erro ao inicializar a agenda: " + e.getMessage());
             return;
